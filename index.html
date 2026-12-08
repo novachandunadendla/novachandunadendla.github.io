@@ -189,6 +189,31 @@
     padding:4px 8px;border-radius:999px;backdrop-filter:blur(4px);
   }
 
+  /* Projects */
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .project{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+    display:flex;flex-direction:column;
+  }
+  .project .kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--teal-dark);font-weight:600;letter-spacing:.02em}
+  .project h3{margin:8px 0 8px;font-size:1.12rem;line-height:1.25;letter-spacing:-.01em}
+  .project p{margin:0;color:var(--ink-2);font-size:.93rem}
+  .project .result{
+    margin:16px 0;padding:14px;border-radius:12px;background:var(--teal-bg);
+  }
+  .project .result b{display:block;font-size:1.45rem;line-height:1.1;color:var(--ink);font-weight:800}
+  .project .result span{display:block;font-size:.84rem;color:var(--ink-2);margin-top:4px;line-height:1.4}
+  .project .note{font-size:.84rem;color:var(--ink-3);margin-top:10px}
+  .project-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+  .project-link{
+    margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;
+    color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+    background:var(--surface-2);
+  }
+  .project-link:hover{border-color:var(--teal);color:var(--teal-dark)}
+  .project-link svg{width:16px;height:16px;flex:none}
+  .sim-note{margin-top:14px;font-size:.88rem;color:var(--ink-2)}
+
   /* Strengths */
   .strengths{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .strength{
@@ -270,6 +295,7 @@
     .strip-item:nth-child(-n+2){border-top:none}
     .job-grid{grid-template-columns:1fr}
     .job-side{border-right:none;border-bottom:1px solid var(--line)}
+    .projects{grid-template-columns:1fr}
     .strengths{grid-template-columns:1fr}
     .skills-panel{grid-template-columns:1fr}
     .two-col{grid-template-columns:1fr}
@@ -404,6 +430,69 @@
         </div>
       </div>
     </article>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <p>Built from my coursework and warehouse experience — working code and workbooks on GitHub, all on simulated data.</p>
+    </div>
+    <div class="projects">
+      <article class="project">
+        <span class="kicker">01 / INVENTORY &amp; DATA</span>
+        <h3>Inventory Reconciliation Dashboard</h3>
+        <p>Compares WMS records against physical counts for 60 SKUs, flags shortages and overages, and tracks how long exceptions take to resolve.</p>
+        <div class="result">
+          <b>73.3% accuracy</b>
+          <span>44 of 60 SKUs matched · 16 discrepancies — 10 shortages (34 units) and 6 overages (24 units) · 3.4 days average to resolve</span>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Excel</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Inventory reconciliation</span>
+        </div>
+        <a class="project-link" href="https://github.com/novachandunadendla/inventory-reconciliation-dashboard" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          View on GitHub
+        </a>
+      </article>
+
+      <article class="project">
+        <span class="kicker">02 / WAREHOUSE LAYOUT</span>
+        <h3>Warehouse Slotting &amp; Layout Optimizer</h3>
+        <p>ABC analysis on 40 SKUs that re-slots fast movers closer to dispatch and measures picking travel before and after the change.</p>
+        <div class="result">
+          <b>44.5% less walking</b>
+          <span>Daily travel 43,020 m → 23,890 m after re-slotting</span>
+        </div>
+        <p class="note">The “before” layout was deliberately scattered in the simulation, so the method — ABC slotting — is the point, not just the headline number.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">Excel</span><span class="tag">ABC analysis</span><span class="tag">Material flow</span>
+        </div>
+        <a class="project-link" href="https://github.com/novachandunadendla/warehouse-slotting-layout-optimizer" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          View on GitHub
+        </a>
+      </article>
+
+      <article class="project">
+        <span class="kicker">03 / SYSTEMS</span>
+        <h3>Mini-WMS in Python &amp; SQL</h3>
+        <p>A small working warehouse system covering receiving, putaway, storage, picking, dispatch and exception handling, backed by a SQLite database.</p>
+        <div class="result">
+          <b>2 orders dispatched</b>
+          <span>Demo runs end to end with 0 open exceptions</span>
+        </div>
+        <p class="note">Built to show how a WMS works end to end — the same logic behind systems like SAP EWM and TikTok WMS.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">SQL</span><span class="tag">WMS logic</span>
+        </div>
+        <a class="project-link" href="https://github.com/novachandunadendla/mini-wms-python-sql" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          View on GitHub
+        </a>
+      </article>
+    </div>
+    <p class="sim-note">All three projects use simulated, anonymised data — no employer data — so the methods and results can be shared openly.</p>
   </section>
 
   <!-- ============ STRENGTHS ============ -->
